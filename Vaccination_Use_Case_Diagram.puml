@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+actor "Citizen Registrant" as Citizen
+actor "Vaccination Officer" as Officer
+rectangle "Vaccination Cohort & Dose Scheduling System" {
+usecase "Register Citizen" as A
+usecase "Book Vaccination Slot" as B
+usecase "Check Dose Interval" as C
+usecase "View Available Centres" as D
+usecase "Select Centre Slot" as E
+usecase "Confirm Vaccination" as F
+usecase "Record Dose Given" as G
+usecase "Manage Centre Slots" as H
+usecase "Generate QR Certificate" as I
+usecase "Verify QR Certificate" as J
+usecase "Update Vaccination Record" as K
+}
+Citizen --> A
+Citizen --> B
+Citizen --> D
+Citizen --> I
+Citizen --> J
+Officer --> H
+Officer --> G
+Officer --> K
+B ..> C : <<include>>
+B ..> E : <<include>>
+F ..> C : <<include>>
+I ..> K : <<include>>
+J ..> I : <<extend>>
+@enduml
